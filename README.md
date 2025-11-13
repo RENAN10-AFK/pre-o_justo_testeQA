@@ -1,59 +1,171 @@
-# PrecoJustoFrontend
+Préço Justo — Desafio Técnico (Frontend Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.10.
+Este projeto foi desenvolvido como parte do processo seletivo para a vaga de Desenvolvedor Frontend Angular na empresa Preço Justo.
 
-## Development server
+A aplicação consome a API pública JSONPlaceholder e implementa um CRUD completo de Posts e Comentários, além de paginação, ordenação, busca, cache in-memory, modais reutilizáveis e boas práticas de arquitetura.
 
-To start a local development server, run:
+Tecnologias Utilizadas
 
-```bash
+Angular 18+ (Standalone Components)
+
+TypeScript
+
+RxJS
+
+TailwindCSS
+
+JSONPlaceholder API
+
+HttpClient + Interceptors
+
+Lazy Loading / Feature Modules
+
+Signals Ready (estrutura preparada)
+
+Comportamentos otimizados com BehaviorSubject
+
+Como executar o projeto
+Instalar dependências
+npm install
+
+Rodar o servidor de desenvolvimento
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+Acesse em:
+http://localhost:4200
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Funcionalidades Atendidas
+Posts
 
-```bash
-ng generate component component-name
-```
+Exibir lista de posts em tabela
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Paginação
 
-```bash
-ng generate --help
-```
+Ordenação (ID, Título, Conteúdo)
 
-## Building
+Busca por texto (título ou body)
 
-To build the project run:
+Criar Post (com modal)
 
-```bash
-ng build
-```
+Editar Post (com modal)
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Excluir Post (com modal de confirmação)
 
-## Running unit tests
+Atualizações otimistas com rollback em caso de erro
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Cache in-memory sincronizado usando BehaviorSubject
 
-```bash
-ng test
-```
+Tratamento de erros amigável
 
-## Running end-to-end tests
+Loading com componente Spinner
 
-For end-to-end (e2e) testing, run:
+Comentários
 
-```bash
-ng e2e
-```
+Exibir comentários do Post na rota /posts/:id
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Adicionar comentário
 
-## Additional Resources
+Editar comentário
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Excluir comentário
+
+Atualização otimista
+
+Cache local para evitar requisições desnecessárias
+
+Tela de detalhes com loading e mensagens de erro
+
+Arquitetura
+
+Padrão core/ para serviços, interceptors, models
+
+Padrão shared/ para componentes reutilizáveis
+
+Padrão features/ para telas da aplicação
+
+Componentes Standalone (sem NgModule)
+
+Roteamento configurado com lazy loading
+
+Interceptor para Base URL + logging de erros
+
+Tratamento global de erros
+
+Zone.js com eventCoalescing habilitado (performance)
+
+UI / UX
+
+TailwindCSS para layout e responsividade
+
+Modal customizado reutilizável (PostModal)
+
+ConfirmDialog reutilizável
+
+Spinner simples e elegante
+
+Acessibilidade básica (focus, roles, aria-labels)
+
+Estrutura de Pastas
+src/
+ ├── app/
+ │   ├── core/
+ │   │    ├── models/
+ │   │    ├── services/
+ │   │    └── interceptors/
+ │   │
+ │   ├── shared/
+ │   │    └── components/
+ │   │         ├── post-modal/
+ │   │         ├── confirm-dialog/
+ │   │         └── spinner/
+ │   │
+ │   └── features/
+ │        └── posts/
+ │             ├── posts-list/
+ │             └── post-detail/
+ │
+ ├── assets/
+ └── styles.css
+
+Como testar
+
+Executar ng serve
+
+Acessar a listagem de posts
+
+Testar:
+
+Criar novo post
+
+Editar post
+
+Excluir post
+
+Paginar, ordenar, buscar
+
+Entrar na rota de detalhes:
+
+/posts/:id
+
+Testar:
+
+Adicionar comentário
+
+Editar comentário
+
+Excluir comentário
+
+Deploy
+
+Caso deseje, você pode realizar deploy gratuito em:
+
+Vercel
+
+Netlify
+
+Firebase Hosting
+
+GitHub Pages
+
+(Angular 18 funciona perfeitamente em todas)
